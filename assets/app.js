@@ -11,6 +11,13 @@
   const I18N = {
     zh: {
       brand: "TOKEN-IGNITION // 开源 RSI 共同研究",
+      navAbout: "计划",
+      navDirections: "方向",
+      navFlow: "参与",
+      navReview: "评审",
+      navApply: "提交",
+      navLedger: "账本",
+      heroAxis: "开源 RSI · 基准 × HARNESS × 算力资助",
       heroLead: "一个开源的 RSI 共同研究计划。",
       heroDef: "RSI（recursive self-improvement，递归自我改进）：让 AI 研究 agent 去改进 AI 系统本身，包括评测、harness、训练和科研流程。我们和社区一起提出课题、做实验、公开结果；好的课题，我们提供 GPU 资助。",
       heroPillars: [
@@ -21,6 +28,11 @@
       ],
       heroCTA: "↓ 提交课题",
       heroCTA2: "看方向",
+      heroCTA3: "公开账本 →",
+      specHead: "SPEC // IGNITION FIELD",
+      specBadge: "OPEN · v4",
+      specFoot: "7 道硬门槛 · GITHUB 登录 · 公开账本",
+      specBrief: "项目简介 ↗",
 
       aboutLabel: "计划",
       aboutTitle: "我们一起做什么",
@@ -185,12 +197,20 @@
       ledgerLabel: "公开账本",
       ledgerTitle: "课题记录",
       ledgerIntro: "每个课题的编号、方向和评审状态都公开记录在 GitHub 上；立项课题的成果随仓库公开。联系方式等个人信息不公开。",
+      ledgerEmpty: "首批课题评审中，记录会出现在这里。",
       footLeft: "TOKEN-IGNITION // 开源 RSI 共同研究 // v4",
       footRight: "RESEARCH HOST: JOULE RESEARCH",
     },
 
     en: {
       brand: "TOKEN-IGNITION // OPEN RSI RESEARCH",
+      navAbout: "Program",
+      navDirections: "Directions",
+      navFlow: "Flow",
+      navReview: "Review",
+      navApply: "Submit",
+      navLedger: "Ledger",
+      heroAxis: "OPEN RSI · BENCHMARK × HARNESS × GRANTS",
       heroLead: "An open, collaborative research program on RSI.",
       heroDef: "RSI (recursive self-improvement): AI research agents improving AI systems themselves, from evaluation and harnesses to training and the research loop. We propose problems, run experiments and publish results together with the community; strong proposals receive GPU grants.",
       heroPillars: [
@@ -201,6 +221,11 @@
       ],
       heroCTA: "↓ submit a proposal",
       heroCTA2: "see directions",
+      heroCTA3: "public ledger →",
+      specHead: "SPEC // IGNITION FIELD",
+      specBadge: "OPEN · v4",
+      specFoot: "7 GATES · GITHUB OAUTH · PUBLIC LEDGER",
+      specBrief: "Project Brief ↗",
 
       aboutLabel: "program",
       aboutTitle: "What we build together",
@@ -365,6 +390,7 @@ If any item would fail, tell me and help me fix it.`,
       ledgerLabel: "public ledger",
       ledgerTitle: "Project record",
       ledgerIntro: "The id, direction and review status of every proposal are recorded publicly on GitHub; results of accepted projects are published with their repositories. Contact details and personal data are never published.",
+      ledgerEmpty: "The first proposals are in review. Records will appear here.",
       footLeft: "TOKEN-IGNITION // OPEN RSI RESEARCH // v4",
       footRight: "RESEARCH HOST: JOULE RESEARCH",
     },
@@ -413,6 +439,10 @@ If any item would fail, tell me and help me fix it.`,
   function render() {
     const t = I18N[LANG];
     document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
+    document.documentElement.dataset.lang = LANG;
+    document.title = LANG === "zh"
+      ? "TOKEN-IGNITION · 开源 RSI 共同研究"
+      : "TOKEN-IGNITION · Open Collaborative RSI Research";
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const val = t[el.getAttribute("data-i18n")];
@@ -423,7 +453,10 @@ If any item would fail, tell me and help me fix it.`,
       if (typeof val === "string") el.setAttribute("placeholder", val);
     });
     document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.setAttribute("aria-current", b.getAttribute("data-lang") === LANG ? "true" : "false");
+      const isCurrent = b.getAttribute("data-lang") === LANG;
+      b.classList.toggle("active", isCurrent);
+      b.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+      b.setAttribute("aria-current", isCurrent ? "true" : "false");
     });
 
     $("hero-stats").innerHTML = t.heroPillars
@@ -612,17 +645,22 @@ If any item would fail, tell me and help me fix it.`,
 
   async function loadProgram() {
     try {
-      const resp = await fetch("/config/program.json", { cache: "no-store" });
+      const resp = await fetch("./config/program.json", { cache: "no-store" });
       PROGRAM = await resp.json();
-      SAMPLE = await fetch("/config/sample-review.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+      SAMPLE = await fetch("./config/sample-review.json", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
     } catch (err) {
       console.error("[program]", err);
     }
   }
 
   async function loadAuth() {
+    if (/^\/p\/[a-zA-Z0-9_-]+\//.test(location.pathname)) {
+      AUTH = { loaded: true, configured: false, user: null };
+      return;
+    }
     try {
       const resp = await fetch("/api/auth/me", { cache: "no-store" });
+      if (!resp.ok) throw new Error(`http_${resp.status}`);
       const data = await resp.json();
       AUTH = { loaded: true, configured: Boolean(data.configured), user: data.user || null };
     } catch {
@@ -766,10 +804,9 @@ If any item would fail, tell me and help me fix it.`,
     const el = document.getElementById("ascii-art");
     if (!el) return;
 
-    let cols = window.innerWidth < 700 ? 56 : 88;
-    const rows = 22;
+    const cols = 54;
+    const rows = 14;
     const chars = " ...::--==++**#@".split("");
-    // We'll animate a slow t over time.
     let t = 0;
 
     function cell(x, y, t) {
@@ -777,13 +814,13 @@ If any item would fail, tell me and help me fix it.`,
       const nx = (x / cols) * 2 - 1;
       const ny = (y / rows) * 2 - 1;
       // Radial falloff (sphere-ish intensity)
-      const r = Math.sqrt(nx * nx + ny * ny * 2.2);
+      const r = Math.sqrt(nx * nx + ny * ny * 1.9);
       const radial = Math.max(0, 1 - r * 1.05);
       // Pseudo-noise via multi-frequency sin
       const n =
-        Math.sin(x * 0.22 + y * 0.17 + t * 0.6) * 0.5 +
-        Math.sin(x * 0.09 - y * 0.28 + t * 0.4) * 0.3 +
-        Math.sin((x + y) * 0.35 + t * 0.9) * 0.2;
+        Math.sin(x * 0.24 + y * 0.19 + t * 0.6) * 0.5 +
+        Math.sin(x * 0.11 - y * 0.31 + t * 0.4) * 0.3 +
+        Math.sin((x + y) * 0.37 + t * 0.9) * 0.2;
       const v = radial * 0.85 + n * 0.25;
       const idx = Math.max(0, Math.min(chars.length - 1, Math.round(v * (chars.length - 1))));
       return chars[idx];
@@ -795,110 +832,129 @@ If any item would fail, tell me and help me fix it.`,
         for (let x = 0; x < cols; x++) {
           out += cell(x, y, t);
         }
-        out += "\n";
+        if (y < rows - 1) out += "\n";
       }
       el.textContent = out;
     }
 
     frame();
-    // slow animate
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     setInterval(() => {
       t += 0.06;
       frame();
     }, 220);
-
-    // Redraw at the new width. Height-only resizes (mobile address bar) are ignored.
-    let resizeTimer;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        const next = window.innerWidth < 700 ? 56 : 88;
-        if (next !== cols) { cols = next; frame(); }
-      }, 300);
-    });
   }
 
   /* --------------------------------------------------------------
-     background node topology (subtle)
+     background node topology (Swiss light paper + ember pulses)
      -------------------------------------------------------------- */
 
   function startTopology() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const canvas = document.getElementById("topology");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    let w = 0,
-      h = 0,
-      dpr = 1;
+    if (!ctx) return;
 
-    const nodes = [];
-    const N = 44;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = 0;
+    let height = 0;
+    let nodes = [];
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
     }
 
     function seed() {
-      nodes.length = 0;
-      for (let i = 0; i < N; i++) {
+      const target = Math.min(48, Math.round((width * height) / 26000));
+      nodes = [];
+      for (let i = 0; i < target; i++) {
         nodes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.12,
-          vy: (Math.random() - 0.5) * 0.12,
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: (Math.random() - 0.5) * 0.14,
+          r: 1.1 + Math.random() * 1.3,
+          pulse: 0,
+          nextPulseAt: performance.now() + 4000 + Math.random() * 9000,
         });
       }
     }
 
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
+    const LINK_DIST = 130;
 
-      for (const n of nodes) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-      }
+    function frame(now) {
+      ctx.clearRect(0, 0, width, height);
 
-      const maxDist = 180;
       ctx.lineWidth = 1;
       for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < maxDist) {
-            const alpha = (1 - d / maxDist) * 0.22;
-            ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d = Math.hypot(dx, dy);
+          if (d < LINK_DIST) {
+            const alpha = (1 - d / LINK_DIST) * 0.12;
+            ctx.strokeStyle = "rgba(22, 24, 27, " + alpha.toFixed(3) + ")";
             ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
             ctx.stroke();
           }
         }
       }
 
-      ctx.fillStyle = "rgba(255,255,255,0.55)";
       for (const n of nodes) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        if (now > n.nextPulseAt) {
+          n.pulse = 1;
+          n.nextPulseAt = now + 6000 + Math.random() * 10000;
+        }
+
+        if (n.pulse > 0.02) {
+          ctx.fillStyle = "rgba(194, 65, 12, " + (0.35 + n.pulse * 0.45).toFixed(3) + ")";
+        } else {
+          ctx.fillStyle = "rgba(82, 88, 102, 0.28)";
+        }
         ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.2, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r + n.pulse * 1.1, 0, Math.PI * 2);
         ctx.fill();
+
+        if (n.pulse > 0.02) {
+          const ringR = n.r + (1 - n.pulse) * 20;
+          const ringAlpha = n.pulse * 0.32;
+          ctx.strokeStyle = "rgba(194, 65, 12, " + ringAlpha.toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, ringR, 0, Math.PI * 2);
+          ctx.stroke();
+          n.pulse *= 0.94;
+          if (n.pulse < 0.02) n.pulse = 0;
+        }
       }
 
       requestAnimationFrame(frame);
     }
 
-    window.addEventListener("resize", () => {
-      resize();
-    });
+    window.addEventListener("resize", resize, { passive: true });
     resize();
-    seed();
     requestAnimationFrame(frame);
   }
 

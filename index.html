@@ -1,250 +1,340 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <title>TOKEN-IGNITION · 开源 RSI 共同研究</title>
-    <meta name="description" content="Token Ignition：开源的 RSI（递归自我改进）共同研究计划。RSI 评测、Harness 优化、后训练内化、自动化科研；任务、代码和结果全部公开，好的课题提供 GPU 资助。 An open, collaborative research program on recursive self-improvement, with GPU grants for strong proposals." />
+    <meta
+      name="description"
+      content="Token Ignition：开源的 RSI（递归自我改进）共同研究计划。RSI 评测、Harness 优化、后训练内化、自动化科研；任务、代码和结果全部公开，好的课题提供 GPU 资助。 An open, collaborative research program on recursive self-improvement, with GPU grants for strong proposals."
+    />
     <link rel="canonical" href="https://token-ignition.joulebeat.com/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://token-ignition.joulebeat.com/" />
     <meta property="og:site_name" content="JouleBeat" />
     <meta property="og:title" content="TOKEN-IGNITION · 开源 RSI 共同研究" />
-    <meta property="og:description" content="和社区一起做 RSI 研究：提交课题，AI 结构化评审，好的课题提供 A100、H100、RTX 5090 等 GPU 资助，成果公开。" />
+    <meta
+      property="og:description"
+      content="和社区一起做 RSI 研究：提交课题，AI 结构化评审，好的课题提供 A100、H100、RTX 5090 等 GPU 资助，成果公开。"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Sans+Mono:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/styles.css" />
   </head>
-    <body>
+  <body id="top">
     <canvas id="topology" aria-hidden="true"></canvas>
 
-    <header class="topbar">
-      <div class="topbar-left" data-i18n="brand"></div>
-      <div class="topbar-right">
-        <button class="lang-btn" data-lang="zh" aria-label="切换为中文">中文</button>
-        <span class="sep">/</span>
-        <button class="lang-btn" data-lang="en" aria-label="Switch to English">EN</button>
+    <header class="jb-site">
+      <div class="jb-inner">
+        <div class="jb-brand">
+          <a class="jb-brand-root" href="https://joulebeat.com/" aria-label="JouleBeat home">
+            <span class="jb-brand-mark" aria-hidden="true"></span>
+            <span>JOULEBEAT</span>
+          </a>
+          <span class="jb-brand-sep" aria-hidden="true">|</span>
+          <a class="jb-brand-sub" href="#top">TOKEN IGNITION</a>
+        </div>
+        <nav class="jb-nav" aria-label="Primary">
+          <div class="jb-nav-links">
+            <a class="jb-nav-link" href="#about" data-i18n="navAbout">计划</a>
+            <a class="jb-nav-link" href="#directions" data-i18n="navDirections">方向</a>
+            <a class="jb-nav-link" href="#flow" data-i18n="navFlow">参与</a>
+            <a class="jb-nav-link" href="#review" data-i18n="navReview">评审</a>
+            <a class="jb-nav-link" href="#apply" data-i18n="navApply">提交</a>
+            <a class="jb-nav-link" href="#ledger" data-i18n="navLedger">账本</a>
+            <a class="jb-nav-link" href="https://auto-research.joulebeat.com/">Auto-Research</a>
+            <a class="jb-nav-link" href="https://joulebeat.com/">Main Lab</a>
+          </div>
+          <div class="jb-lang-toggle" role="group" aria-label="Language">
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang="zh"
+              aria-label="切换为中文"
+              aria-pressed="true"
+            >
+              中文
+            </button>
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang="en"
+              aria-label="Switch to English"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+        </nav>
       </div>
     </header>
 
     <main>
       <!-- HERO -->
-      <section class="hero">
-        <pre id="ascii-art" class="ascii-art" aria-hidden="true"></pre>
-        <div class="hero-text">
-          <h1 class="title">TOKEN-IGNITION</h1>
-          <p class="hero-lead" data-i18n="heroLead"></p>
-          <p class="hero-def" data-i18n="heroDef"></p>
-          <div class="hero-stats" id="hero-stats"></div>
-          <div class="hero-actions">
-            <a href="#apply" class="cta" data-i18n="heroCTA"></a>
-            <a href="#directions" class="cta cta-ghost" data-i18n="heroCTA2"></a>
+      <section class="jb-hero" aria-labelledby="hero-title">
+        <div class="jb-wrap-wide">
+          <div class="jb-hero-grid">
+            <div class="ti-hero-copy">
+              <div class="jb-eyebrow">
+                <span class="jb-dot" aria-hidden="true"></span>
+                <span class="jb-mono" data-i18n="brand"></span>
+              </div>
+
+              <h1 id="hero-title" class="title">TOKEN-IGNITION</h1>
+              <p class="jb-axis-sub" data-i18n="heroAxis"></p>
+              <p class="hook" data-i18n="heroLead"></p>
+              <p class="jb-hero-lede" data-i18n="heroDef"></p>
+
+              <div class="jb-cta-row">
+                <a href="#apply" class="jb-btn jb-btn-primary" data-i18n="heroCTA"></a>
+                <a href="#directions" class="jb-btn jb-btn-secondary" data-i18n="heroCTA2"></a>
+                <a href="#ledger" class="jb-btn-link" data-i18n="heroCTA3"></a>
+              </div>
+            </div>
+
+            <aside class="ek-specimen-card" aria-label="Token Ignition procedural field">
+              <div class="ek-specimen-head">
+                <span data-i18n="specHead">SPEC // IGNITION FIELD</span>
+                <span class="ek-specimen-badge" data-i18n="specBadge">OPEN · v4</span>
+              </div>
+              <div class="ek-lattice-frame">
+                <pre id="ascii-art" class="ascii-art" aria-hidden="true"></pre>
+              </div>
+              <div class="ek-specimen-foot">
+                <span data-i18n="specFoot">7 GATES · GITHUB OAUTH · LEDGER</span>
+                <a href="https://joulebeat.com/projects/token-ignition/" data-i18n="specBrief">Project Brief ↗</a>
+              </div>
+            </aside>
           </div>
+
+          <div class="hero-stats" id="hero-stats"></div>
         </div>
       </section>
 
       <!-- ABOUT -->
-      <section id="about" class="section">
-        <div class="section-meta">
-          <span class="section-num">01</span>
-          <span class="section-label" data-i18n="aboutLabel"></span>
+      <section id="about" class="jb-sec jb-sec-panel">
+        <div class="jb-wrap-wide">
+          <div class="section-meta">
+            <span class="section-num">01</span>
+            <span class="section-label" data-i18n="aboutLabel"></span>
+          </div>
+          <h2 class="section-title" data-i18n="aboutTitle"></h2>
+          <p class="lede" data-i18n="aboutIntro"></p>
+          <div class="about-list" id="about-list"></div>
         </div>
-        <h2 class="section-title" data-i18n="aboutTitle"></h2>
-        <p class="lede" data-i18n="aboutIntro"></p>
-        <div class="about-list" id="about-list"></div>
       </section>
 
       <!-- DIRECTIONS -->
-      <section id="directions" class="section">
-        <div class="section-meta">
-          <span class="section-num">02</span>
-          <span class="section-label" data-i18n="dirLabel"></span>
+      <section id="directions" class="jb-sec">
+        <div class="jb-wrap-wide">
+          <div class="section-meta">
+            <span class="section-num">02</span>
+            <span class="section-label" data-i18n="dirLabel"></span>
+          </div>
+          <h2 class="section-title" data-i18n="dirTitle"></h2>
+          <p class="lede" data-i18n="dirIntro"></p>
+          <div class="dir-grid" id="dir-grid"></div>
+          <h3 class="sub-title" data-i18n="pathsTitle"></h3>
+          <div class="paths" id="paths"></div>
         </div>
-        <h2 class="section-title" data-i18n="dirTitle"></h2>
-        <p class="lede" data-i18n="dirIntro"></p>
-        <div class="dir-grid" id="dir-grid"></div>
-        <h3 class="sub-title" data-i18n="pathsTitle"></h3>
-        <div class="paths" id="paths"></div>
       </section>
 
       <!-- FLOW -->
-      <section id="flow" class="section">
-        <div class="section-meta">
-          <span class="section-num">03</span>
-          <span class="section-label" data-i18n="flowLabel"></span>
+      <section id="flow" class="jb-sec jb-sec-panel">
+        <div class="jb-wrap-wide">
+          <div class="section-meta">
+            <span class="section-num">03</span>
+            <span class="section-label" data-i18n="flowLabel"></span>
+          </div>
+          <h2 class="section-title" data-i18n="flowTitle"></h2>
+          <ol class="flow-list" id="flow-list"></ol>
+          <div class="allocation-grid" id="tier-grid"></div>
         </div>
-        <h2 class="section-title" data-i18n="flowTitle"></h2>
-        <ol class="flow-list" id="flow-list"></ol>
-        <div class="allocation-grid" id="tier-grid"></div>
       </section>
 
       <!-- REVIEW -->
-      <section id="review" class="section">
-        <div class="section-meta">
-          <span class="section-num">04</span>
-          <span class="section-label" data-i18n="reviewLabel"></span>
-        </div>
-        <h2 class="section-title" data-i18n="reviewTitle"></h2>
-        <p class="lede" data-i18n="reviewIntro"></p>
-        <ol class="report-outline" id="report-outline"></ol>
-        <h3 class="sub-title" data-i18n="gatesTitle"></h3>
-        <ol class="gate-spec" id="gate-list"></ol>
-        <div class="review-cols">
-          <div>
-            <h3 class="sub-title" data-i18n="failTitle"></h3>
-            <ul class="fail-list" id="fail-list"></ul>
+      <section id="review" class="jb-sec">
+        <div class="jb-wrap-wide">
+          <div class="section-meta">
+            <span class="section-num">04</span>
+            <span class="section-label" data-i18n="reviewLabel"></span>
           </div>
-          <div>
-            <h3 class="sub-title" data-i18n="sampleTitle"></h3>
-            <p class="lede small" data-i18n="sampleIntro"></p>
+          <h2 class="section-title" data-i18n="reviewTitle"></h2>
+          <p class="lede" data-i18n="reviewIntro"></p>
+          <ol class="report-outline" id="report-outline"></ol>
+          <h3 class="sub-title" data-i18n="gatesTitle"></h3>
+          <ol class="gate-spec" id="gate-list"></ol>
+          <div class="review-cols">
+            <div class="ti-review-card">
+              <h3 class="sub-title" data-i18n="failTitle"></h3>
+              <ul class="fail-list" id="fail-list"></ul>
+            </div>
+            <div class="ti-review-card">
+              <h3 class="sub-title" data-i18n="sampleTitle"></h3>
+              <p class="lede small" data-i18n="sampleIntro"></p>
+            </div>
           </div>
+          <details class="helper sample">
+            <summary data-i18n="sampleSummary"></summary>
+            <div id="sample-report"></div>
+          </details>
         </div>
-        <details class="helper sample">
-          <summary data-i18n="sampleSummary"></summary>
-          <div id="sample-report"></div>
-        </details>
       </section>
 
       <!-- APPLY -->
-      <section id="apply" class="section submit-section">
-        <div class="section-meta">
-          <span class="section-num">05</span>
-          <span class="section-label" data-i18n="applyLabel"></span>
-        </div>
-        <h2 class="section-title" data-i18n="applyTitle"></h2>
-        <p class="submit-intro" data-i18n="applyIntro"></p>
+      <section id="apply" class="jb-sec jb-sec-panel submit-section">
+        <div class="jb-wrap-wide">
+          <div class="section-meta">
+            <span class="section-num">05</span>
+            <span class="section-label" data-i18n="applyLabel"></span>
+          </div>
+          <h2 class="section-title" data-i18n="applyTitle"></h2>
+          <div class="ti-apply-body">
+            <p class="submit-intro" data-i18n="applyIntro"></p>
 
-        <div id="auth-gate" class="auth-gate" data-state="loading">
-          <div id="auth-gate-copy" class="auth-gate-copy"></div>
-          <div class="auth-gate-actions">
-            <a id="github-login" class="auth-btn" href="/api/auth/github/start" hidden>
-              <span>&gt;</span>
-              <span data-i18n="authLogin"></span>
-            </a>
-            <button id="github-logout" class="auth-link" type="button" hidden data-i18n="authLogout"></button>
-          </div>
-        </div>
-
-        <div id="status-panel" class="status-panel" hidden></div>
-
-        <details class="helper" id="helper">
-          <summary data-i18n="helperSummary"></summary>
-          <p class="field-hint" data-i18n="helperIntro"></p>
-          <pre class="helper-prompt" id="helper-prompt"></pre>
-          <button type="button" class="auth-link" id="helper-copy" data-i18n="helperCopy"></button>
-        </details>
-
-        <form id="apply-form" class="submit-form" novalidate hidden>
-          <div class="field">
-            <label class="field-label" for="f-direction"><span class="field-index">[1/7]</span> <span data-i18n="f1Label"></span></label>
-            <div class="field-hint" data-i18n="f1Hint"></div>
-            <select id="f-direction" name="direction" required></select>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-question"><span class="field-index">[2/7]</span> <span data-i18n="f2Label"></span></label>
-            <div class="field-hint" data-i18n="f2Hint"></div>
-            <textarea id="f-question" rows="2" maxlength="300" data-i18n-ph="f2Ph"></textarea>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-baseline"><span class="field-index">[3/7]</span> <span data-i18n="f3Label"></span></label>
-            <div class="field-hint" data-i18n="f3Hint"></div>
-            <textarea id="f-baseline" rows="3" maxlength="600" data-i18n-ph="f3Ph"></textarea>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-evaluation"><span class="field-index">[4/7]</span> <span data-i18n="f4Label"></span></label>
-            <div class="field-hint" data-i18n="f4Hint"></div>
-            <textarea id="f-evaluation" rows="4" maxlength="600" data-i18n-ph="f4Ph"></textarea>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-plan"><span class="field-index">[5/7]</span> <span data-i18n="f5Label"></span></label>
-            <div class="field-hint" data-i18n="f5Hint"></div>
-            <textarea id="f-plan" rows="5" maxlength="1000" data-i18n-ph="f5Ph"></textarea>
-          </div>
-          <div class="field">
-            <label class="field-label"><span class="field-index">[6/7]</span> <span data-i18n="f6Label"></span></label>
-            <div class="field-hint" data-i18n="f6Hint"></div>
-            <label class="field-sub-label" for="f-gpu-type" data-i18n="f6Type"></label>
-            <input id="f-gpu-type" type="text" maxlength="40" data-i18n-ph="f6TypePh" />
-            <div class="field-pair">
-              <label class="field-sub-label" for="f-gpu-trial" data-i18n="f6Trial"></label>
-              <input id="f-gpu-trial" type="number" min="1" step="1" />
-              <label class="field-sub-label" for="f-gpu-full" data-i18n="f6Full"></label>
-              <input id="f-gpu-full" type="number" min="1" step="1" />
+            <div id="auth-gate" class="auth-gate" data-state="loading">
+              <div id="auth-gate-copy" class="auth-gate-copy"></div>
+              <div class="auth-gate-actions">
+                <a id="github-login" class="auth-btn" href="/api/auth/github/start" hidden>
+                  <span>&gt;</span>
+                  <span data-i18n="authLogin"></span>
+                </a>
+                <button id="github-logout" class="auth-link" type="button" hidden data-i18n="authLogout"></button>
+              </div>
             </div>
-          </div>
-          <div class="field">
-            <label class="field-label"><span class="field-index">[7/7]</span> <span data-i18n="f7Label"></span></label>
-            <div class="field-hint" data-i18n="f7Hint"></div>
-            <label class="field-sub-label" for="f-portfolio" data-i18n="f7Portfolio"></label>
-            <input id="f-portfolio" type="url" maxlength="300" data-i18n-ph="f7PortfolioPh" />
-            <label class="field-sub-label" for="f-contact" data-i18n="f7Contact"></label>
-            <input id="f-contact" type="text" maxlength="100" data-i18n-ph="f7ContactPh" />
-          </div>
-          <div class="submit-row">
-            <button type="submit" class="submit-btn" id="apply-button">
-              <span class="submit-sigil">&gt;</span>
-              <span id="apply-button-label" data-i18n="applyButton"></span>
-              <span class="cursor-static">_</span>
-            </button>
-          </div>
-          <div id="apply-feedback" class="submit-feedback" aria-live="polite"></div>
-        </form>
 
-        <form id="result-form" class="submit-form" novalidate hidden>
-          <h3 class="result-title" data-i18n="resultTitle"></h3>
-          <div class="field">
-            <label class="field-label" for="r-repo"><span class="field-index">[1/3]</span> <span data-i18n="r1Label"></span></label>
-            <input id="r-repo" type="url" maxlength="300" placeholder="https://github.com/..." />
+            <div id="status-panel" class="status-panel" hidden></div>
+
+            <details class="helper" id="helper">
+              <summary data-i18n="helperSummary"></summary>
+              <p class="field-hint" data-i18n="helperIntro"></p>
+              <pre class="helper-prompt" id="helper-prompt"></pre>
+              <button type="button" class="auth-link" id="helper-copy" data-i18n="helperCopy"></button>
+            </details>
+
+            <form id="apply-form" class="submit-form" novalidate hidden>
+              <div class="field">
+                <label class="field-label" for="f-direction"><span class="field-index">[1/7]</span> <span data-i18n="f1Label"></span></label>
+                <div class="field-hint" data-i18n="f1Hint"></div>
+                <select id="f-direction" name="direction" required></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-question"><span class="field-index">[2/7]</span> <span data-i18n="f2Label"></span></label>
+                <div class="field-hint" data-i18n="f2Hint"></div>
+                <textarea id="f-question" rows="2" maxlength="300" data-i18n-ph="f2Ph"></textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-baseline"><span class="field-index">[3/7]</span> <span data-i18n="f3Label"></span></label>
+                <div class="field-hint" data-i18n="f3Hint"></div>
+                <textarea id="f-baseline" rows="3" maxlength="600" data-i18n-ph="f3Ph"></textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-evaluation"><span class="field-index">[4/7]</span> <span data-i18n="f4Label"></span></label>
+                <div class="field-hint" data-i18n="f4Hint"></div>
+                <textarea id="f-evaluation" rows="4" maxlength="600" data-i18n-ph="f4Ph"></textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-plan"><span class="field-index">[5/7]</span> <span data-i18n="f5Label"></span></label>
+                <div class="field-hint" data-i18n="f5Hint"></div>
+                <textarea id="f-plan" rows="5" maxlength="1000" data-i18n-ph="f5Ph"></textarea>
+              </div>
+              <div class="field">
+                <label class="field-label"><span class="field-index">[6/7]</span> <span data-i18n="f6Label"></span></label>
+                <div class="field-hint" data-i18n="f6Hint"></div>
+                <label class="field-sub-label" for="f-gpu-type" data-i18n="f6Type"></label>
+                <input id="f-gpu-type" type="text" maxlength="40" data-i18n-ph="f6TypePh" />
+                <div class="field-pair">
+                  <label class="field-sub-label" for="f-gpu-trial" data-i18n="f6Trial"></label>
+                  <input id="f-gpu-trial" type="number" min="1" step="1" />
+                  <label class="field-sub-label" for="f-gpu-full" data-i18n="f6Full"></label>
+                  <input id="f-gpu-full" type="number" min="1" step="1" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label"><span class="field-index">[7/7]</span> <span data-i18n="f7Label"></span></label>
+                <div class="field-hint" data-i18n="f7Hint"></div>
+                <label class="field-sub-label" for="f-portfolio" data-i18n="f7Portfolio"></label>
+                <input id="f-portfolio" type="url" maxlength="300" data-i18n-ph="f7PortfolioPh" />
+                <label class="field-sub-label" for="f-contact" data-i18n="f7Contact"></label>
+                <input id="f-contact" type="text" maxlength="100" data-i18n-ph="f7ContactPh" />
+              </div>
+              <div class="submit-row">
+                <button type="submit" class="submit-btn" id="apply-button">
+                  <span class="submit-sigil">&gt;</span>
+                  <span id="apply-button-label" data-i18n="applyButton"></span>
+                  <span class="cursor-static">_</span>
+                </button>
+              </div>
+              <div id="apply-feedback" class="submit-feedback" aria-live="polite"></div>
+            </form>
+
+            <form id="result-form" class="submit-form" novalidate hidden>
+              <h3 class="result-title" data-i18n="resultTitle"></h3>
+              <div class="field">
+                <label class="field-label" for="r-repo"><span class="field-index">[1/3]</span> <span data-i18n="r1Label"></span></label>
+                <input id="r-repo" type="url" maxlength="300" placeholder="https://github.com/..." />
+              </div>
+              <div class="field">
+                <label class="field-label" for="r-log"><span class="field-index">[2/3]</span> <span data-i18n="r2Label"></span></label>
+                <div class="field-hint" data-i18n="r2Hint"></div>
+                <input id="r-log" type="url" maxlength="300" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="r-numbers"><span class="field-index">[3/3]</span> <span data-i18n="r3Label"></span></label>
+                <div class="field-hint" data-i18n="r3Hint"></div>
+                <textarea id="r-numbers" rows="4" maxlength="800"></textarea>
+                <label class="field-sub-label" for="r-note" data-i18n="r4Label"></label>
+                <textarea id="r-note" rows="2" maxlength="800"></textarea>
+              </div>
+              <div class="submit-row">
+                <button type="submit" class="submit-btn" id="result-button">
+                  <span class="submit-sigil">&gt;</span>
+                  <span data-i18n="resultButton"></span>
+                  <span class="cursor-static">_</span>
+                </button>
+              </div>
+              <div id="result-feedback" class="submit-feedback" aria-live="polite"></div>
+            </form>
           </div>
-          <div class="field">
-            <label class="field-label" for="r-log"><span class="field-index">[2/3]</span> <span data-i18n="r2Label"></span></label>
-            <div class="field-hint" data-i18n="r2Hint"></div>
-            <input id="r-log" type="url" maxlength="300" />
-          </div>
-          <div class="field">
-            <label class="field-label" for="r-numbers"><span class="field-index">[3/3]</span> <span data-i18n="r3Label"></span></label>
-            <div class="field-hint" data-i18n="r3Hint"></div>
-            <textarea id="r-numbers" rows="4" maxlength="800"></textarea>
-            <label class="field-sub-label" for="r-note" data-i18n="r4Label"></label>
-            <textarea id="r-note" rows="2" maxlength="800"></textarea>
-          </div>
-          <div class="submit-row">
-            <button type="submit" class="submit-btn" id="result-button">
-              <span class="submit-sigil">&gt;</span>
-              <span data-i18n="resultButton"></span>
-              <span class="cursor-static">_</span>
-            </button>
-          </div>
-          <div id="result-feedback" class="submit-feedback" aria-live="polite"></div>
-        </form>
+        </div>
       </section>
 
       <!-- LEDGER -->
-      <section id="ledger" class="section">
-        <div class="section-meta">
-          <span class="section-num">06</span>
-          <span class="section-label" data-i18n="ledgerLabel"></span>
+      <section id="ledger" class="jb-sec">
+        <div class="jb-wrap-wide">
+          <div class="section-meta">
+            <span class="section-num">06</span>
+            <span class="section-label" data-i18n="ledgerLabel"></span>
+          </div>
+          <h2 class="section-title" data-i18n="ledgerTitle"></h2>
+          <p class="ledger-intro" data-i18n="ledgerIntro"></p>
+          <div class="ledger-table" id="ledger-table" aria-live="polite"></div>
         </div>
-        <h2 class="section-title" data-i18n="ledgerTitle"></h2>
-        <p class="ledger-intro" data-i18n="ledgerIntro"></p>
-        <div class="ledger-table" id="ledger-table" aria-live="polite"></div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-row">
-        <span data-i18n="footLeft"></span>
-        <span data-i18n="footRight"></span>
-      </div>
-      <div class="footer-row">
-        <a href="https://joulebeat.com/" style="color: inherit">A JOULEBEAT PROJECT — JOULEBEAT.COM</a>
+    <footer class="jb-site">
+      <div class="jb-foot-row">
+        <div class="jb-foot-meta">
+          <span data-i18n="footLeft"></span>
+          <span class="jb-sep" aria-hidden="true">·</span>
+          <span data-i18n="footRight"></span>
+        </div>
+        <div class="jb-foot-links">
+          <a href="https://joulebeat.com/">joulebeat.com</a>
+          <a href="https://auto-research.joulebeat.com/">Auto-Research</a>
+          <a href="https://evolution-kernel.joulebeat.com/">Evolution Kernel</a>
+          <a href="https://github.com/Protocol-zero-0/token-ignition-ledger" target="_blank" rel="noopener">Ledger Repo</a>
+          <a href="mailto:hello@joulebeat.com">hello@joulebeat.com</a>
+        </div>
       </div>
     </footer>
+
     <script src="./assets/app.js" defer></script>
     <script
       src="./assets/ledger.js"
