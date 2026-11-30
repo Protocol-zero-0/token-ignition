@@ -406,7 +406,7 @@ If any item would fail, tell me and help me fix it.`,
   try { savedLanguage = localStorage.getItem("ti.lang"); } catch (_) {}
   const incomingLanguage = requestedLanguage === "en" ? "en" :
     (requestedLanguage === "zh" || requestedLanguage === "zh-CN" ? "zh" : null);
-  let LANG = incomingLanguage || (savedLanguage === "en" ? "en" : "zh");
+  let LANG = incomingLanguage || (savedLanguage === "zh" ? "zh" : "en");
   if (incomingLanguage) {
     try { localStorage.setItem("ti.lang", LANG); } catch (_) {}
     languageEntry.searchParams.delete("lang");
