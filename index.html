@@ -25,53 +25,33 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/styles.css" />
-  </head>
+    <link rel="stylesheet" href="./assets/site-header.css" />
+</head>
   <body id="top">
     <canvas id="topology" aria-hidden="true"></canvas>
 
-    <header class="jb-site">
-      <div class="jb-inner">
-        <div class="jb-brand">
-          <a class="jb-brand-root" href="https://joulebeat.com/" aria-label="JouleBeat home">
-            <span class="jb-brand-mark" aria-hidden="true"></span>
+    <header class="jb-global-header">
+      <div class="jb-global-inner">
+        <div class="jb-global-brand">
+          <a class="jb-global-home" href="https://joulebeat.com/" aria-label="JouleBeat home">
+            <span class="jb-global-mark" aria-hidden="true"></span>
             <span>JOULEBEAT</span>
           </a>
-          <span class="jb-brand-sep" aria-hidden="true">|</span>
-          <a class="jb-brand-sub" href="#top">TOKEN IGNITION</a>
+          <span class="jb-global-separator" aria-hidden="true">|</span>
+          <a class="jb-global-sub" href="https://token-ignition.joulebeat.com/">TOKEN IGNITION</a>
         </div>
-        <nav class="jb-nav" aria-label="Primary">
-          <div class="jb-nav-links">
-            <a class="jb-nav-link" href="#about" data-i18n="navAbout">Program</a>
-            <a class="jb-nav-link" href="#directions" data-i18n="navDirections">Directions</a>
-            <a class="jb-nav-link" href="#flow" data-i18n="navFlow">Flow</a>
-            <a class="jb-nav-link" href="#review" data-i18n="navReview">Review</a>
-            <a class="jb-nav-link" href="#apply" data-i18n="navApply">Submit</a>
-            <a class="jb-nav-link" href="#ledger" data-i18n="navLedger">Ledger</a>
-            <a class="jb-nav-link" href="https://auto-research.joulebeat.com/">Auto-Research</a>
-            <a class="jb-nav-link" href="https://joulebeat.com/">Main Lab</a>
+        <nav class="jb-global-nav" aria-label="Primary">
+          <div class="jb-global-links">
+            <a class="jb-global-link" href="https://auto-research.joulebeat.com/"><span lang="en" data-jb-locale="en">Research</span><span lang="zh" data-jb-locale="zh">科研加速</span></a>
+            <a class="jb-global-link" href="https://auto-research.joulebeat.com/cases/"><span lang="en" data-jb-locale="en">Cases</span><span lang="zh" data-jb-locale="zh">实证案例</span></a>
+            <a class="jb-global-link" href="https://joulebeat.com/projects/"><span lang="en" data-jb-locale="en">Open Source</span><span lang="zh" data-jb-locale="zh">开源生态</span></a>
           </div>
-          <div class="jb-lang-toggle" role="group" aria-label="Language">
-            <button
-              type="button"
-              class="lang-btn active"
-              data-lang="en"
-              aria-label="Switch to English"
-              aria-pressed="true"
-              aria-current="true"
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              class="lang-btn"
-              data-lang="zh"
-              aria-label="切换为中文"
-              aria-pressed="false"
-            >
-              中文
-            </button>
-          </div>
+          <a class="jb-global-partner" href="https://auto-research.joulebeat.com/#submit"><span lang="en" data-jb-locale="en">Partner With Us</span><span lang="zh" data-jb-locale="zh">展开合作</span></a>
         </nav>
+        <div class="jb-global-language" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" type="button" lang="en" aria-label="Switch to English" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="zh" type="button" lang="zh" aria-label="切换为中文" aria-pressed="false">中文</button>
+        </div>
       </div>
     </header>
 

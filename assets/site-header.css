@@ -1,0 +1,228 @@
+/* Shared JouleBeat navigation. Keep this stylesheet in sync across the static sites. */
+.jb-global-header {
+  --jb-header-bg: rgba(246, 246, 242, .94);
+  --jb-header-ink: #16181b;
+  --jb-header-muted: #52565e;
+  --jb-header-line: #d9dad2;
+  --jb-header-highlight: #c2410c;
+  --jb-header-pill: rgba(255, 255, 255, .76);
+  box-sizing: border-box;
+  position: sticky;
+  z-index: 60;
+  top: 0;
+  height: 64px;
+  border-bottom: 1px solid var(--jb-header-line);
+  background: var(--jb-header-bg);
+  color: var(--jb-header-ink);
+  backdrop-filter: blur(12px);
+}
+
+.jb-global-header--dark {
+  --jb-header-bg: rgba(8, 12, 20, .8);
+  --jb-header-ink: #e8edf5;
+  --jb-header-muted: #a9b5c7;
+  --jb-header-line: rgba(148, 163, 184, .28);
+  --jb-header-highlight: #fb923c;
+  --jb-header-pill: rgba(18, 27, 43, .84);
+}
+
+.jb-global-header .jb-global-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+  height: 100%;
+  max-width: 1264px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+.jb-global-header .jb-global-brand,
+.jb-global-header .jb-global-links,
+.jb-global-header .jb-global-nav {
+  display: flex;
+  align-items: center;
+}
+
+.jb-global-header .jb-global-brand {
+  flex: 1 0 auto;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.jb-global-header a {
+  border: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.jb-global-header a:focus-visible,
+.jb-global-header button:focus-visible {
+  outline: 2px solid var(--jb-header-highlight);
+  outline-offset: -2px;
+}
+
+.jb-global-header .jb-global-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .98rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.jb-global-header .jb-global-mark {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #c2410c;
+}
+
+.jb-global-header .jb-global-sub {
+  color: var(--jb-header-muted);
+  font-family: var(--font-mono, var(--jb-mono, monospace));
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+.jb-global-header .jb-global-separator {
+  color: var(--jb-header-muted);
+  font-size: .75rem;
+}
+
+.jb-global-header .jb-global-nav,
+.jb-global-header .jb-global-links {
+  gap: clamp(16px, 2vw, 26px);
+  white-space: nowrap;
+}
+
+.jb-global-header .jb-global-link {
+  color: var(--jb-header-muted);
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.jb-global-header a:hover,
+.jb-global-header .jb-global-link[aria-current="page"] {
+  color: var(--jb-header-highlight);
+}
+
+.jb-global-header .jb-global-partner {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding-inline: 12px;
+  border-radius: 4px;
+  background: #c2410c;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.jb-global-header .jb-global-partner:hover {
+  background: #9a3412;
+  color: #fff;
+}
+
+.jb-global-header .jb-global-language {
+  display: inline-flex;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--jb-header-line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--jb-header-pill);
+  font-family: var(--font-mono, var(--jb-mono, monospace));
+  font-size: .72rem;
+  letter-spacing: .03em;
+}
+
+.jb-global-header .jb-global-language button {
+  appearance: none;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--jb-header-muted);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.jb-global-header .jb-global-language button[aria-pressed="true"] {
+  background: var(--jb-header-ink);
+  color: #f6f6f2;
+}
+
+.jb-global-header--dark .jb-global-language button[aria-pressed="true"] {
+  color: #080c14;
+}
+
+html:not([data-lang="zh"]) [data-jb-locale="zh"],
+html[data-lang="zh"] [data-jb-locale="en"] {
+  display: none !important;
+}
+
+.jb-global-destination {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 720px) {
+  .jb-global-header .jb-global-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 32px minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 0;
+    padding-inline: 12px;
+  }
+
+  .jb-global-header .jb-global-brand {
+    grid-area: 1 / 1;
+    gap: 6px;
+  }
+
+  .jb-global-header .jb-global-home {
+    gap: 6px;
+    font-size: .82rem;
+  }
+
+  .jb-global-header .jb-global-sub {
+    font-size: .64rem;
+    letter-spacing: .04em;
+  }
+
+  .jb-global-header .jb-global-language {
+    grid-area: 1 / 2;
+  }
+
+  .jb-global-header .jb-global-language button {
+    min-height: 25px;
+    padding-inline: 8px;
+  }
+
+  .jb-global-header .jb-global-nav {
+    grid-area: 2 / 1 / 3 / 3;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .jb-global-header .jb-global-links {
+    gap: clamp(8px, 3vw, 18px);
+  }
+
+  .jb-global-header .jb-global-link,
+  .jb-global-header .jb-global-partner {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    font-size: .75rem;
+  }
+
+  .jb-global-header .jb-global-partner {
+    padding-inline: 8px;
+  }
+}
