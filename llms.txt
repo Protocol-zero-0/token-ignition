@@ -1,0 +1,29 @@
+# Token Ignition
+
+> Open, collaborative research program on recursive self-improvement (RSI), hosted by JouleBeat. Contributors propose reproducible RSI tasks across evaluation, harness optimization, post-training internalization, and automated research; proposals pass a 7-gate structured review, run with staged GPU grants, and publish code, logs, and results to a public GitHub ledger.
+
+Full technical index: https://token-ignition.joulebeat.com/llms-full.txt
+Public ledger repository: https://github.com/Protocol-zero-0/token-ignition-ledger
+Project brief: https://joulebeat.com/projects/token-ignition/
+Main organization index: https://joulebeat.com/llms.txt
+
+## How Token Ignition Works (v4)
+
+- **Open & Reproducible**: Every project locks a public baseline repository and commit, defines a programmatic anti-cheat metric, and publishes both positive and negative outcomes.
+- **7-Gate Structured Review**: Proposals signed in via GitHub OAuth are evaluated item-by-item across 7 hard gates (RSI scope, contributor evidence, baseline traceability, metric & anti-cheat isolation, action space & experimental design, evaluation integrity, and compute/timeline feasibility), usually within 24 hours.
+- **Staged Compute Grants**: Approved projects receive staged GPU access (e.g., A100, H100, RTX 5090 matched to need) starting with a minimal trial run, unlocking full compute once trial logs and baseline comparisons are publicly verified.
+- **Public Ledger Accountability**: Proposal IDs, research directions, review statuses, and public outcome repositories are logged transparently in `Protocol-zero-0/token-ignition-ledger` while contributor contact details remain private.
+
+## JouleBeat Ecosystem & Verified Flagships
+
+- [JouleBeat Main Hub](https://joulebeat.com/): Self-evolving AI lab (`BENCHMARK x HARNESS x MODEL`) delivering long-horizon autonomous AI agent runtimes and independently verifiable, reproducible, traceable results across science and industry.
+- [Auto-Research / DeepGraph](https://auto-research.joulebeat.com/): Autonomous research workbench with verified empirical cases — 636 uncatalogued asteroid orbits in 17.2s (117 IAU/MPC matches), 7,003 Kepler red giants (3x recall lift to 48.1%, 5 dormant black hole candidates), wide-swath SAR co-registration QC (2.8 m residual, 0.81 local correlation, 0 false positives), 100 MW / 400 MWh standalone storage spot engine (+96.4% wind-crash net, 72/72 tests), air-gapped Harbor / Terminal-Bench RLVR sandboxes (+46.7 pp separation), and AML cross-cohort replication (25 genes, p < 0.001).
+- [Evolution Kernel](https://evolution-kernel.joulebeat.com/): Open-source MIT-licensed self-evolution runtime (`git worktree` + `firejail` OS sandbox + JSON ledger).
+- [Talent Radar](https://talent.joulebeat.com/): Curated global directory of researchers and engineers building long-horizon agent runtimes, scheduling, memory, RL, and benchmarks.
+
+## Contact
+
+- Website: https://token-ignition.joulebeat.com/
+- Ledger Repo: https://github.com/Protocol-zero-0/token-ignition-ledger
+- Organization: https://joulebeat.com/
+- Email: hello@joulebeat.com

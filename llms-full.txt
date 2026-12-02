@@ -1,0 +1,37 @@
+# Token Ignition — Full Technical Index
+
+> Canonical URL: https://token-ignition.joulebeat.com/
+> Public Ledger: https://github.com/Protocol-zero-0/token-ignition-ledger
+> Organization: JouleBeat (https://joulebeat.com/)
+> Program Version: v4 · Contact: hello@joulebeat.com
+> Last updated: 2026-12-02
+
+## 1. Program Mission
+
+Token Ignition is an open, collaborative recursive self-improvement (RSI) research program. Its goal is to test whether AI research agents can measurably improve AI systems themselves — spanning evaluation design, agent harness optimization, post-training internalization, and automated scientific workflows — through reproducible, publicly audited experiments.
+
+## 2. Proposal & Review Protocol
+
+1. **Two Entry Paths**:
+   - **Path A**: Bring an open-source project you helped build, defining an RSI task around its known open bottlenecks and anti-cheat constraints.
+   - **Path B**: Start from an established public open-source benchmark or codebase in your domain and define a reproducible baseline-beating experiment.
+2. **Seven Submission Fields**: Research direction, one-sentence research question, pinned public baseline (URL + commit/version + reported metric), programmatic evaluation & anti-cheat isolation, experimental design (mutable vs. frozen components, trial vs. full success/failure criteria), GPU compute estimate (card type, trial GPU-hours, full GPU-hours), and contributor portfolio + private contact.
+3. **Structured 7-Gate Review**:
+   - Automated evidence check + 7 hard Pass/Fail gates (RSI scope, contributor capability, baseline traceability, problem & metric clarity, action space, evaluation integrity, compute & timeline) + quality review, typically delivered within 24 hours with up to 3 revisions.
+4. **Staged Execution & Public Results**:
+   - Passed proposals enter the public ledger and receive trial GPU container access.
+   - Contributors publish a public repository, complete execution logs, and numeric baseline comparisons (both positive and negative findings are valued and published).
+   - Verified trial outcomes unlock full compute grants and potential research-group collaboration.
+
+## 3. Privacy & Anti-Abuse Safeguards
+
+- GitHub OAuth sign-in required (accounts younger than 30 days are gated).
+- Admin and submission API routes (`/admin/`, `/api/`) are disallowed from search indexing.
+- Personal contact fields are strictly kept off the public ledger.
+
+## 4. Connected JouleBeat Ecosystem & Verifiable Flagships
+
+- **JouleBeat** (`https://joulebeat.com/`): Self-evolving AI lab (`BENCHMARK x HARNESS x MODEL`) delivering long-horizon autonomous AI agent runtimes and reproducible, traceable breakthroughs: 636 uncatalogued asteroid orbits in 17.2s (117 IAU/MPC matches), 7,003 Kepler red giants with 5 dormant black hole candidates, wide-swath SAR co-registration QC (2.8 m residual, 0.81 local correlation, 0 false positives), 100 MW / 400 MWh standalone storage spot arbitrage engine (+96.4% wind-crash net, 72/72 tests), air-gapped Harbor / Terminal-Bench RLVR sandboxes (+46.7 pp separation), and AML 25-gene cross-cohort replication (p < 0.001).
+- **Auto-Research / DeepGraph** (`https://auto-research.joulebeat.com/`): Autonomous research platform, public case library, and free [Standalone Storage Spot Surcharge Breakeven Calculator](https://auto-research.joulebeat.com/tools/storage-breakeven-calculator/).
+- **Evolution Kernel** (`https://evolution-kernel.joulebeat.com/`): Open-source MIT runtime turning git repositories into sandboxed, ledgered self-evolving processes.
+- **Talent Radar** (`https://talent.joulebeat.com/`): Curated directory of long-horizon agent-systems researchers and engineers.
